@@ -1,0 +1,31 @@
+name: Dependency license audit
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  license-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install locked dependencies
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+      - name: Generate full dependency license inventory
+        run: npx --yes license-checker --json --out third-party-licenses.json
+      - name: List dependencies with unknown licenses
+        run: npx --yes license-checker --onlyunknown --csv || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: third-party-license-inventory
+          path: third-party-licenses.json
+          if-no-files-found: error
