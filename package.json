@@ -4,7 +4,9 @@
   "private": true,
   "packageManager": "pnpm@11.25.0",
   "description": "Automatic discovery of paid technical work and evidence-backed business prospects.",
-  "engines": { "node": ">=22.12.0" },
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -27,6 +29,6 @@
     "postcss": "^8.5.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.0"
-  }
+  },
+  "license": "MIT"
 }
-
