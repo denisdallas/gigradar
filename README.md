@@ -53,6 +53,10 @@ pnpm build
 
 GitHub Actions runs those checks on pushes and pull requests.
 
+## Contributing
+
+Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for local setup, data-safety guidance, validation, and pull request expectations.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
